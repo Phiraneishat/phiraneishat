@@ -902,18 +902,24 @@ def card_header_bar(
 
 
 # ---------------------------------------------------------------------------
-# Card 1: Header (1280 x 430)
+# Card 1: Quantum Command Deck Header (1280 x 456)
 # ---------------------------------------------------------------------------
 def build_header_card(fonts: FontEngine, icons: dict[str, dict[str, str]], data: dict[str, Any], static: bool) -> str:
-    card = SvgCard(fonts, 1280, 430, f"{DISPLAY_NAME} — GitHub Profile Header", static=static)
-    cx, cy = 232.0, 215.0
+    card = SvgCard(fonts, 1280, 456, f"{DISPLAY_NAME} — Quantum Command Deck", static=static)
+    cx, cy = 232.0, 228.0
     avatar_r = 90.0
 
-    # Ambient dot pattern on background
+    # Ambient cyber dot pattern + glow filters
     card.add_def(
         '<pattern id="hdr-dots" width="24" height="24" patternUnits="userSpaceOnUse">'
-        f'<circle cx="2" cy="2" r="1" fill="{TANGERINE}" opacity="0.08"/>'
+        f'<circle cx="2" cy="2" r="1" fill="{TANGERINE}" opacity="0.085"/>'
         "</pattern>"
+    )
+    card.add_def(
+        '<filter id="neon-soft" x="-30%" y="-30%" width="160%" height="160%">'
+        '<feGaussianBlur stdDeviation="4.5" result="b"/>'
+        '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>'
+        "</filter>"
     )
     card.add_def(
         f'<linearGradient id="spin-ring" x1="0%" y1="0%" x2="100%" y2="100%">'
@@ -926,36 +932,54 @@ def build_header_card(fonts: FontEngine, icons: dict[str, dict[str, str]], data:
     card.add_def(
         f'<linearGradient id="name-grad" x1="0%" y1="0%" x2="200%" y2="0%">'
         f'<stop offset="0%" stop-color="{TEXT}"/>'
-        f'<stop offset="35%" stop-color="{TEXT}"/>'
-        f'<stop offset="50%" stop-color="{TANGERINE}"/>'
-        f'<stop offset="65%" stop-color="{BUTTER}"/>'
-        f'<stop offset="80%" stop-color="{TEXT}"/>'
+        f'<stop offset="32%" stop-color="{TEXT}"/>'
+        f'<stop offset="48%" stop-color="{TANGERINE}"/>'
+        f'<stop offset="62%" stop-color="{BUTTER}"/>'
+        f'<stop offset="76%" stop-color="{SAGE}"/>'
+        f'<stop offset="88%" stop-color="{TEXT}"/>'
         f'<stop offset="100%" stop-color="{TEXT}"/>'
-        + ("" if static else '<animate attributeName="x1" values="-100%;100%" dur="6.5s" repeatCount="indefinite"/><animate attributeName="x2" values="100%;300%" dur="6.5s" repeatCount="indefinite"/>')
+        + ("" if static else '<animate attributeName="x1" values="-100%;100%" dur="5.8s" repeatCount="indefinite"/><animate attributeName="x2" values="100%;300%" dur="5.8s" repeatCount="indefinite"/>')
         + "</linearGradient>"
     )
     card.add_def(
         f'<linearGradient id="scan-grad" x1="0%" y1="0%" x2="100%" y2="0%">'
         f'<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>'
-        f'<stop offset="45%" stop-color="{BUTTER}" stop-opacity="0.22"/>'
-        f'<stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.50"/>'
-        f'<stop offset="59%" stop-color="{TANGERINE}" stop-opacity="0.22"/>'
+        f'<stop offset="45%" stop-color="{BUTTER}" stop-opacity="0.24"/>'
+        f'<stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.54"/>'
+        f'<stop offset="59%" stop-color="{TANGERINE}" stop-opacity="0.24"/>'
         f'<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>'
         f"</linearGradient>"
     )
     card.add_def(f'<clipPath id="av-clip"><circle cx="{cx}" cy="{cy}" r="{avatar_r}"/></clipPath>')
     card.add_def(f'<clipPath id="halo-clip"><circle cx="{cx}" cy="{cy}" r="{avatar_r + 2}"/></clipPath>')
-    card.add(f'<rect x="1" y="1" width="1278" height="428" rx="18" fill="url(#hdr-dots)"/>')
+    card.add(f'<rect x="1" y="1" width="1278" height="454" rx="18" fill="url(#hdr-dots)"/>')
 
-    # Soft ambient cyber-aurora glow behind avatar
+    # Ambient cyber-aurora dual glow
     card.add_def(
         '<radialGradient id="av-glow" cx="50%" cy="50%" r="50%">'
-        f'<stop offset="0%" stop-color="{TANGERINE}" stop-opacity="0.24"/>'
-        f'<stop offset="48%" stop-color="{BUTTER}" stop-opacity="0.12"/>'
+        f'<stop offset="0%" stop-color="{TANGERINE}" stop-opacity="0.26"/>'
+        f'<stop offset="48%" stop-color="{BUTTER}" stop-opacity="0.14"/>'
         f'<stop offset="100%" stop-color="{BG}" stop-opacity="0"/>'
         "</radialGradient>"
     )
-    card.add(f'<circle cx="{cx}" cy="{cy}" r="200" fill="url(#av-glow)"/>')
+    card.add_def(
+        '<radialGradient id="top-right-glow" cx="50%" cy="50%" r="50%">'
+        f'<stop offset="0%" stop-color="{BUTTER}" stop-opacity="0.14"/>'
+        f'<stop offset="100%" stop-color="{BG}" stop-opacity="0"/>'
+        "</radialGradient>"
+    )
+    card.add(f'<circle cx="{cx}" cy="{cy}" r="210" fill="url(#av-glow)"/>')
+    card.add(f'<circle cx="1090" cy="95" r="240" fill="url(#top-right-glow)"/>')
+
+    # Subtle twinkling background stars
+    star_rng = random.Random(4201)
+    for s_i in range(22):
+        sx_pt = star_rng.uniform(36, 1244)
+        sy_pt = star_rng.uniform(24, 432)
+        sr = star_rng.uniform(0.9, 2.0)
+        scol = [TANGERINE, BUTTER, SAGE, TEXT][s_i % 4]
+        s_cls = f' class="hdr-star" style="animation-delay:{(s_i * 0.37) % 4.0:.2f}s"' if not static else ""
+        card.add(f'<circle cx="{sx_pt:.1f}" cy="{sy_pt:.1f}" r="{sr:.1f}" fill="{scol}" opacity="0.45"{s_cls}/>')
 
     # 1) Halo of 52 radial bars showing weekly contributions in heat colours
     weeks = data["weeks"][-52:]
@@ -966,7 +990,7 @@ def build_header_card(fonts: FontEngine, icons: dict[str, dict[str, str]], data:
         ang = (i / 52.0) * 2.0 * math.pi - math.pi / 2.0
         col = contrib_color(wt, max_wt)
         bar_len = 8.0 + (wt / max_wt) * 26.0
-        r1 = 148.0
+        r1 = 152.0
         r2 = r1 + bar_len
         x1 = cx + r1 * math.cos(ang)
         y1 = cy + r1 * math.sin(ang)
@@ -981,14 +1005,26 @@ def build_header_card(fonts: FontEngine, icons: dict[str, dict[str, str]], data:
     halo_parts.append("</g>")
     card.add("\n".join(halo_parts))
 
-    # 2) Dashed orbit circle with 10 tech logos tailored to Phiraneishat
+    # 2) Outer gyroscope reticle + Dashed orbit circle with 12 tech logos
+    outer_ret = (
+        f'<circle cx="{cx}" cy="{cy}" r="144" fill="none" stroke="{TANGERINE}" stroke-opacity="0.28" '
+        f'stroke-width="1.2" stroke-dasharray="18 14 4 14"/>'
+    )
+    if not static:
+        card.add(f'<g class="outer-gyro">{outer_ret}</g>')
+    else:
+        card.add(outer_ret)
+
     orbit_r = 128.0
     card.add(
         f'<circle cx="{cx}" cy="{cy}" r="{orbit_r}" fill="none" stroke="{BORDER}" '
         f'stroke-width="1.4" stroke-dasharray="4 6"/>'
     )
-    orbit_slugs = ["react", "typescript", "javascript", "nodedotjs", "python", "cplusplus", "mongodb", "postgresql", "docker", "git"]
-    orbit_tints = [TANGERINE, BUTTER, GOLD, SAGE, TANGERINE, BUTTER, SAGE, TANGERINE, BUTTER, BLUSH]
+    orbit_slugs = [
+        "react", "typescript", "javascript", "nodedotjs", "python", "cplusplus",
+        "mongodb", "postgresql", "docker", "git", "tailwindcss", "vercel",
+    ]
+    orbit_tints = [TANGERINE, BUTTER, GOLD, SAGE, TANGERINE, BUTTER, SAGE, TANGERINE, BUTTER, BLUSH, TANGERINE, TEXT]
     orbit_items = []
     n_orb = len(orbit_slugs)
     for idx, slug in enumerate(orbit_slugs):
@@ -997,8 +1033,8 @@ def build_header_card(fonts: FontEngine, icons: dict[str, dict[str, str]], data:
         oy = cy + orbit_r * math.sin(ang)
         tint = orbit_tints[idx]
         inner = (
-            f'<circle cx="0" cy="0" r="14" fill="{SURFACE}" stroke="{tint}" stroke-opacity="0.45" stroke-width="1.2"/>'
-            + icon_path_el(icons, slug, -8, -8, 16, fill=tint)
+            f'<circle cx="0" cy="0" r="13.5" fill="{SURFACE}" stroke="{tint}" stroke-opacity="0.55" stroke-width="1.2"/>'
+            + icon_path_el(icons, slug, -7.5, -7.5, 15, fill=tint)
         )
         if not static:
             orbit_items.append(
@@ -1017,7 +1053,7 @@ def build_header_card(fonts: FontEngine, icons: dict[str, dict[str, str]], data:
     ring_r = 101.0
     ring_el = (
         f'<circle cx="{cx}" cy="{cy}" r="{ring_r}" fill="none" stroke="url(#spin-ring)" '
-        f'stroke-width="5.5" stroke-dasharray="220 26 90 24"/>'
+        f'stroke-width="5.5" stroke-dasharray="220 26 90 24" filter="url(#neon-soft)"/>'
     )
     if not static:
         card.add(f'<g class="spin-ring-g">{ring_el}</g>')
@@ -1043,7 +1079,7 @@ def build_header_card(fonts: FontEngine, icons: dict[str, dict[str, str]], data:
             f'width="68" height="{avatar_r * 2:.1f}" fill="url(#scan-grad)" transform="skewX(-18)"/>'
             f'</g></g>'
             f'<circle class="inner-arc" cx="{cx}" cy="{cy}" r="{avatar_r + 5.5}" fill="none" '
-            f'stroke="{BUTTER}" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="16 12 4 12"/>'
+            f'stroke="{BUTTER}" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="16 12 4 12"/>'
         )
     else:
         card.add(
@@ -1056,41 +1092,55 @@ def build_header_card(fonts: FontEngine, icons: dict[str, dict[str, str]], data:
 
     card.add(f'<circle cx="{cx}" cy="{cy}" r="{avatar_r}" fill="none" stroke="{BORDER}" stroke-width="1.5"/>')
 
-    # 5) Small status bubble
-    status_txt = "Open to Builds & AI"
-    sw = fonts.measure(status_txt, "Fragment Mono", 400, 11.5) + 34
-    sx, sy = cx + 32, cy + 74
+    # 5) Small status bubble with triple radar ping
+    status_txt = "ONLINE · QUANTUM BUILDER"
+    sw = fonts.measure(status_txt, "Fragment Mono", 400, 10.5) + 34
+    sx, sy = cx - sw / 2.0, cy + 162
     card.add(
         f'<g>'
         f'<rect x="{sx:.1f}" y="{sy:.1f}" width="{sw:.1f}" height="28" rx="14" '
-        f'fill="{SURFACE}" stroke="{TANGERINE}" stroke-opacity="0.45" stroke-width="1.3"/>'
+        f'fill="{SURFACE}" stroke="{SAGE}" stroke-opacity="0.50" stroke-width="1.3"/>'
         f'<circle cx="{sx + 15:.1f}" cy="{sy + 14:.1f}" r="4" fill="{SAGE}"/>'
         + (f'<circle class="status-ping anim-only" cx="{sx + 15:.1f}" cy="{sy + 14:.1f}" r="4" fill="{SAGE}"/>' if not static else "")
-        + card.text(sx + 25, sy + 18, status_txt, "Fragment Mono", 400, 11.5, TEXT)
+        + card.text(sx + 25, sy + 18, status_txt, "Fragment Mono", 400, 10.5, TEXT)
         + "</g>"
     )
 
-    # 6) Right Column: terminal prompt, 70px Bricolage 800 shimmer name, 4-role typewriter, info lines, 4 stat pills
+    # 6) Right Column: live ECG pulse wave, terminal prompt, 74px shimmer name, 5-role typewriter, info lines, 4 telemetry cards
     rx = 468.0
-    card.draw_text(rx, 62, "~/phiraneishat", "Fragment Mono", 400, 14.5, TANGERINE)
-    w1 = fonts.measure("~/phiraneishat", "Fragment Mono", 400, 14.5)
-    card.draw_text(rx + w1 + 8, 62, "$", "Fragment Mono", 400, 14.5, MUTED)
-    w2 = fonts.measure("$", "Fragment Mono", 400, 14.5)
-    card.draw_text(rx + w1 + 8 + w2 + 8, 62, "whoami --full-stack", "Fragment Mono", 400, 14.5, TEXT)
+    ecg_d = "M 980 56 L 1030 56 L 1044 42 L 1056 70 L 1070 34 L 1084 68 L 1096 56 L 1140 56 L 1152 46 L 1162 62 L 1172 56 L 1236 56"
+    card.add(
+        f'<path d="{ecg_d}" fill="none" stroke="{BORDER}" stroke-width="2" stroke-linejoin="round"/>'
+        f'<path d="{ecg_d}" fill="none" stroke="{TANGERINE}" stroke-opacity="0.55" stroke-width="1.5" stroke-linejoin="round"/>'
+    )
+    if not static:
+        card.add(
+            f'<circle cx="0" cy="0" r="5" fill="{TANGERINE}" opacity="0.35">'
+            f'<animateMotion dur="2.8s" repeatCount="indefinite" path="{ecg_d}"/></circle>'
+            f'<circle cx="0" cy="0" r="2.8" fill="#FFFFFF" stroke="{TANGERINE}" stroke-width="1.2">'
+            f'<animateMotion dur="2.8s" repeatCount="indefinite" path="{ecg_d}"/></circle>'
+        )
 
-    # Name in Bricolage 800 at 70px with animated neon gradient shimmer
-    card.draw_text(rx, 136, DISPLAY_NAME, "Bricolage Grotesque", 800, 70, "url(#name-grad)", letter_spacing=-1.0)
+    card.draw_text(rx, 64, "phiraneish@nexus", "Fragment Mono", 400, 14.2, TANGERINE)
+    w1 = fonts.measure("phiraneish@nexus", "Fragment Mono", 400, 14.2)
+    card.draw_text(rx + w1 + 8, 64, "$", "Fragment Mono", 400, 14.2, MUTED)
+    w2 = fonts.measure("$", "Fragment Mono", 400, 14.2)
+    card.draw_text(rx + w1 + 8 + w2 + 8, 64, "./launch --mode=ultra", "Fragment Mono", 400, 14.2, TEXT)
 
-    # Monospace typewriter cycling 4 roles with glowing cyan block cursor (16s loop)
+    # Name in Bricolage 800 at 74px with animated holographic neon gradient shimmer
+    card.draw_text(rx, 142, DISPLAY_NAME, "Bricolage Grotesque", 800, 74, "url(#name-grad)", letter_spacing=-1.2)
+
+    # Monospace typewriter cycling 5 roles with glowing cyan block cursor (20s loop)
     roles = [
-        "Full-Stack Developer",
-        "MERN & TypeScript Builder",
-        "AI Search & Algorithms",
-        "M.Sc Software Systems",
+        "Full-Stack Architect",
+        "MERN & TypeScript Engineer",
+        "AI Search & GenAI Builder",
+        "M.Sc Software Systems @ KEC",
+        "Database & Cloud Systems",
     ]
     role_size = 20.0
     char_w = fonts.mono_char_width(role_size)
-    ry = 182.0
+    ry = 190.0
     if static:
         rw = fonts.measure(roles[0], "Fragment Mono", 400, role_size)
         card.draw_text(rx, ry, roles[0], "Fragment Mono", 400, role_size, BUTTER)
@@ -1113,13 +1163,13 @@ def build_header_card(fonts: FontEngine, icons: dict[str, dict[str, str]], data:
                 f'<rect class="tw-cur-{idx}" x="{rx:.1f}" y="{ry - 17:.1f}" width="11" height="21" rx="2" fill="{TANGERINE}"/>'
                 "</g>"
             )
-            # Keyframe timing: 4s slot inside 16s cycle -> slot is [idx*25%, (idx+1)*25%]
-            s0 = idx * 25.0
-            s_in = s0 + 0.8
-            s_typed = s0 + 8.5
-            s_hold = s0 + 19.5
-            s_clear = s0 + 23.5
-            s_end = s0 + 24.8
+            # 5 roles x 20% inside 20s cycle
+            s0 = idx * 20.0
+            s_in = s0 + 0.6
+            s_typed = s0 + 7.2
+            s_hold = s0 + 15.6
+            s_clear = s0 + 18.8
+            s_end = s0 + 19.8
             card.add_css(
                 f"@keyframes twVis{idx} {{"
                 f"0%,{s0:.1f}%{{opacity:0}} {s_in:.1f}%,{s_end:.1f}%{{opacity:1}} {min(100.0, s_end + 0.1):.1f}%,100%{{opacity:0}}"
@@ -1130,11 +1180,10 @@ def build_header_card(fonts: FontEngine, icons: dict[str, dict[str, str]], data:
                 f"@keyframes twCur{idx} {{"
                 f"0%,{s_in:.1f}%{{transform:translateX(0px)}} {s_typed:.1f}%,{s_hold:.1f}%{{transform:translateX({rw + 3:.1f}px)}} {s_clear:.1f}%,100%{{transform:translateX(0px)}}"
                 f"}}\n"
-                f".tw-role-{idx}{{opacity:0;animation:twVis{idx} 16s linear infinite}}\n"
-                f".tw-mask-{idx}{{animation:twMask{idx} 16s steps({nchars},end) infinite}}\n"
-                f".tw-cur-{idx}{{animation:twCur{idx} 16s steps({nchars},end) infinite, curBlink 0.7s steps(2,start) infinite}}"
+                f".tw-role-{idx}{{opacity:0;animation:twVis{idx} 20s linear infinite}}\n"
+                f".tw-mask-{idx}{{animation:twMask{idx} 20s steps({nchars},end) infinite}}\n"
+                f".tw-cur-{idx}{{animation:twCur{idx} 20s steps({nchars},end) infinite, curBlink 0.7s steps(2,start) infinite}}"
             )
-        # Fallback static line under prefers-reduced-motion
         card.add(
             '<g class="rm-only-role" style="opacity:0">'
             + card.text(rx, ry, roles[0], "Fragment Mono", 400, role_size, BUTTER)
@@ -1162,17 +1211,17 @@ def build_header_card(fonts: FontEngine, icons: dict[str, dict[str, str]], data:
         (
             "learn",
             SAGE,
-            f"Learning · {data['learning']}",
+            f"Building · {data['learning']}",
             '<path d="M8 1.4 9.5 5.4 13.6 6.8 9.5 8.2 8 12.3 6.5 8.2 2.4 6.8 6.5 5.4 8 1.4zM12.5 10.8l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z" fill="{col}"/>',
         ),
     ]
     for idx, (_, col, txt, svg_inner) in enumerate(info_rows):
-        iy = 228.0 + idx * 31.0
+        iy = 236.0 + idx * 31.0
         card.add(f'<g transform="translate({rx:.1f},{iy - 13:.1f})">{svg_inner.format(col=col)}</g>')
         fitted = fonts.truncate(txt, "Bricolage Grotesque", 500, 15.0, 1234.0 - (rx + 26.0))
         card.draw_text(rx + 26.0, iy, fitted, "Bricolage Grotesque", 500, 15.0, TEXT, opacity=0.92)
 
-    # 4 Telemetry Stat Pills at bottom right
+    # 4 Telemetry Stat Pills at bottom right with mini animated equalizer bars
     stat_items = [
         ("REPOS", fmt_num(data["repos"]), TANGERINE),
         ("COMMITS", fmt_num(data["commits"]), BUTTER),
@@ -1181,28 +1230,36 @@ def build_header_card(fonts: FontEngine, icons: dict[str, dict[str, str]], data:
     ]
     pill_w = 180.0
     pill_gap = 14.0
-    py = 336.0
+    py = 348.0
     for idx, (label, val, col) in enumerate(stat_items):
         px = rx + idx * (pill_w + pill_gap)
+        eq_bars = ""
+        for b_i, bh in enumerate((10, 16, 12, 18)):
+            bx = px + pill_w - 34 + b_i * 5.5
+            by = py + 24 - bh
+            bcls = f' class="hdr-eq" style="animation-delay:{(idx * 0.25 + b_i * 0.14):.2f}s"' if not static else ""
+            eq_bars += f'<rect{bcls} x="{bx:.1f}" y="{by:.1f}" width="3.2" height="{bh}" rx="1.6" fill="{col}" opacity="0.72"/>'
         card.add(
-            f'<rect x="{px:.1f}" y="{py:.1f}" width="{pill_w}" height="62" rx="12" '
-            f'fill="{SURFACE}" stroke="{BORDER}" stroke-width="1.2"/>'
-            f'<rect x="{px + 13:.1f}" y="{py + 12:.1f}" width="3.5" height="38" rx="1.75" fill="{col}"/>'
-            f'<circle cx="{px + pill_w - 16:.1f}" cy="{py + 16:.1f}" r="3" fill="{col}" opacity="0.8"/>'
+            f'<rect x="{px:.1f}" y="{py:.1f}" width="{pill_w}" height="68" rx="12" '
+            f'fill="{SURFACE}" stroke="{col}" stroke-opacity="0.32" stroke-width="1.2"/>'
+            f'<rect x="{px + 13:.1f}" y="{py + 14:.1f}" width="3.5" height="40" rx="1.75" fill="{col}"/>'
+            + eq_bars
         )
-        card.draw_text(px + 25, py + 31, val, "Bricolage Grotesque", 800, 21, TEXT)
-        card.draw_text(px + 25, py + 49, label, "Fragment Mono", 400, 9.6, MUTED, letter_spacing=0.5)
+        card.draw_text(px + 25, py + 34, val, "Bricolage Grotesque", 800, 22, TEXT)
+        card.draw_text(px + 25, py + 53, label, "Fragment Mono", 400, 9.6, MUTED, letter_spacing=0.5)
 
     if data["is_sample_calendar"]:
-        card.sample_pill(1248, 26, "SAMPLE STATS")
+        card.sample_pill(1248, 22, "SAMPLE STATS")
 
     if not static:
         card.add_css(
             f"@keyframes orbitSpin {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}\n"
             f"@keyframes orbitCounter {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(-360deg); }} }}\n"
-            f"@keyframes hbarPulse {{ 0%,100%{{opacity:0.78}} 50%{{opacity:1}} }}\n"
-            f"@keyframes statusPing {{ 0%{{transform:scale(1);opacity:0.7}} 70%,100%{{transform:scale(2.5);opacity:0}} }}\n"
-            f"@keyframes avBreathe {{ 0%,100%{{transform:scale(1)}} 50%{{transform:scale(1.025)}} }}\n"
+            f"@keyframes hbarPulse {{ 0%,100%{{opacity:0.75}} 50%{{opacity:1}} }}\n"
+            f"@keyframes statusPing {{ 0%{{transform:scale(1);opacity:0.75}} 70%,100%{{transform:scale(2.6);opacity:0}} }}\n"
+            f"@keyframes avBreathe {{ 0%,100%{{transform:scale(1)}} 50%{{transform:scale(1.028)}} }}\n"
+            f"@keyframes starTwinkle {{ 0%,100%{{opacity:0.2}} 50%{{opacity:0.85}} }}\n"
+            f"@keyframes eqBounce {{ 0%,100%{{transform:scaleY(0.45)}} 50%{{transform:scaleY(1.05)}} }}\n"
             f"@keyframes scanSweep {{\n"
             f"  0%, 52% {{ transform: translateX(0px); opacity: 0; }}\n"
             f"  58% {{ opacity: 1; }}\n"
@@ -1211,11 +1268,14 @@ def build_header_card(fonts: FontEngine, icons: dict[str, dict[str, str]], data:
             f"}}\n"
             f".orbit-ring {{ transform-origin: {cx}px {cy}px; animation: orbitSpin 36s linear infinite; }}\n"
             f".orbit-counter {{ transform-box: fill-box; transform-origin: center; animation: orbitCounter 36s linear infinite; }}\n"
+            f".outer-gyro {{ transform-origin: {cx}px {cy}px; animation: orbitCounter 24s linear infinite; }}\n"
             f".spin-ring-g {{ transform-origin: {cx}px {cy}px; animation: orbitSpin 9s linear infinite; }}\n"
             f".inner-arc {{ transform-origin: {cx}px {cy}px; animation: orbitCounter 18s linear infinite; }}\n"
             f".hbar {{ animation: hbarPulse 2.8s ease-in-out infinite; }}\n"
             f".status-ping {{ transform-box: fill-box; transform-origin: center; animation: statusPing 2.2s ease-out infinite; }}\n"
             f".av-breathe {{ transform-origin: {cx}px {cy}px; animation: avBreathe 5.5s ease-in-out infinite; }}\n"
+            f".hdr-star {{ animation: starTwinkle 3.4s ease-in-out infinite; }}\n"
+            f".hdr-eq {{ transform-box: fill-box; transform-origin: center bottom; animation: eqBounce 1.4s ease-in-out infinite; }}\n"
             f".av-scan {{ animation: scanSweep 6.5s ease-in-out infinite; }}"
         )
 
@@ -2736,29 +2796,50 @@ LINK_BUTTONS = [
 
 def build_link_button(fonts: FontEngine, icons: dict[str, dict[str, str]], btn: dict[str, str], static: bool) -> str:
     w, h = 170, 58
-    card = SvgCard(fonts, w, h, f"Link — {btn['label']}", static=static, radius=14)
+    card = SvgCard(fonts, w, h, f"Link — {btn['label']}", static=static, radius=14, hud_corners=False)
     acc = btn["accent"]
     card.add_def(
         f'<filter id="glow-{btn["id"]}" x="-30%" y="-80%" width="160%" height="260%">'
-        '<feGaussianBlur stdDeviation="3.2" result="blur"/>'
+        '<feGaussianBlur stdDeviation="3.5" result="blur"/>'
         '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>'
         "</filter>"
+    )
+    card.add_def(
+        f'<clipPath id="btn-clip-{btn["id"]}"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="13"/></clipPath>'
+    )
+    card.add_def(
+        '<linearGradient id="btn-shine" x1="0%" y1="0%" x2="100%" y2="0%">'
+        '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>'
+        '<stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.18"/>'
+        '<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>'
+        "</linearGradient>"
     )
 
     label_w = fonts.measure(btn["label"], "Bricolage Grotesque", 700, 15.5)
     total_w = 20 + 9 + label_w
     start_x = (w - total_w) / 2.0
 
+    shine_el = (
+        f'<g clip-path="url(#btn-clip-{btn["id"]})" class="anim-only">'
+        f'<rect class="btn-shine-r" x="-60" y="-10" width="46" height="78" fill="url(#btn-shine)" transform="skewX(-18)"/>'
+        f'</g>'
+        if not static
+        else ""
+    )
+
     content = (
-        icon_path_el(icons, btn["slug"], start_x, 16, 20, fill=TEXT)
+        shine_el
+        + icon_path_el(icons, btn["slug"], start_x, 16, 20, fill=acc)
         + card.text(start_x + 29, 32, btn["label"], "Bricolage Grotesque", 700, 15.5, TEXT)
-        + f'<rect class="btn-glow" x="24" y="48" width="{w - 48}" height="3" rx="1.5" fill="{acc}" filter="url(#glow-{btn["id"]})"/>'
+        + f'<rect class="btn-glow" x="22" y="48" width="{w - 44}" height="3.2" rx="1.6" fill="{acc}" filter="url(#glow-{btn["id"]})"/>'
     )
     card.add(f'<a href="{xml_esc(btn["url"])}" target="_blank">{content}</a>')
     if not static:
         card.add_css(
-            "@keyframes glowPulse { 0%,100%{opacity:0.62} 50%{opacity:1} }\n"
-            ".btn-glow { animation: glowPulse 2.6s ease-in-out infinite; }"
+            "@keyframes glowPulse { 0%,100%{opacity:0.65} 50%{opacity:1} }\n"
+            "@keyframes btnShine { 0%,55%{transform:translateX(0px)} 85%,100%{transform:translateX(260px)} }\n"
+            ".btn-glow { animation: glowPulse 2.4s ease-in-out infinite; }\n"
+            ".btn-shine-r { animation: btnShine 4.8s ease-in-out infinite; }"
         )
     return card.render()
 
@@ -3074,6 +3155,374 @@ def build_divider_card(fonts: FontEngine, static: bool) -> str:
 
 
 # ---------------------------------------------------------------------------
+# Card 17: 3D Neural Network & AI Search Radar (1280 x 410)
+# ---------------------------------------------------------------------------
+def build_neural_core_card(fonts: FontEngine, static: bool) -> str:
+    card = SvgCard(fonts, 1280, 410, "Neural Core & AI Search Engine", static=static)
+    card_header_bar(card, "NEURAL & AI SEARCH CORE", "graph search heuristics, neural pipelines & live radar", BUTTER)
+
+    card.add_def(
+        '<filter id="nn-glow" x="-50%" y="-50%" width="200%" height="200%">'
+        '<feGaussianBlur stdDeviation="4" result="b"/>'
+        '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>'
+        "</filter>"
+    )
+    card.add_def(
+        '<linearGradient id="radar-sweep-g" x1="0%" y1="0%" x2="100%" y2="0%">'
+        f'<stop offset="0%" stop-color="{SAGE}" stop-opacity="0"/>'
+        f'<stop offset="100%" stop-color="{TANGERINE}" stop-opacity="0.34"/>'
+        "</linearGradient>"
+    )
+
+    # Left panel container: Neural Network Topology
+    card.add(
+        f'<rect x="32" y="72" width="760" height="306" rx="14" fill="#0A101E" stroke="{BORDER}" stroke-width="1.3"/>'
+    )
+    layers = [
+        ("INPUTS", TANGERINE, 118.0, [138.0, 198.0, 258.0, 318.0]),
+        ("BFS · EMBED", BUTTER, 296.0, [114.0, 166.0, 218.0, 270.0, 322.0]),
+        ("A* · ATTN", SAGE, 474.0, [114.0, 166.0, 218.0, 270.0, 322.0]),
+        ("GENAI OUT", GOLD, 652.0, [154.0, 224.0, 294.0]),
+    ]
+    for lbl, col, lx, _ in layers:
+        card.draw_text(lx, 96, lbl, "Fragment Mono", 400, 10.5, col, "middle", 0.8)
+
+    # Synaptic edges + selective animated signal pulses
+    pulse_edges: list[tuple[str, str, float]] = []
+    edge_idx = 0
+    for l_i in range(len(layers) - 1):
+        _, c1, x1, ys1 = layers[l_i]
+        _, c2, x2, ys2 = layers[l_i + 1]
+        for y1 in ys1:
+            for y2 in ys2:
+                card.add(
+                    f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
+                    f'stroke="{c1}" stroke-opacity="0.16" stroke-width="1.2"/>'
+                )
+                if edge_idx % 3 == 0:
+                    pulse_edges.append((f"M {x1:.1f} {y1:.1f} L {x2:.1f} {y2:.1f}", c2, 1.5 + (edge_idx % 4) * 0.35))
+                edge_idx += 1
+
+    if not static:
+        for p_i, (pth, pcol, pdur) in enumerate(pulse_edges[:18]):
+            card.add(
+                f'<circle cx="0" cy="0" r="3.4" fill="#FFFFFF" stroke="{pcol}" stroke-width="1.5">'
+                f'<animateMotion dur="{pdur:.2f}s" begin="{(p_i * 0.28) % 2.4:.2f}s" repeatCount="indefinite" path="{pth}"/>'
+                f'</circle>'
+            )
+
+    # Nodes
+    for l_i, (_, col, lx, ys) in enumerate(layers):
+        for n_i, ny in enumerate(ys):
+            pcls = f' class="nn-node" style="animation-delay:{l_i * 0.42 + n_i * 0.1:.2f}s"' if not static else ""
+            card.add(
+                f'<circle cx="{lx:.1f}" cy="{ny:.1f}" r="14" fill="{SURFACE}" stroke="{col}" stroke-opacity="0.45" stroke-width="1.3"/>'
+                f'<circle{pcls} cx="{lx:.1f}" cy="{ny:.1f}" r="7.5" fill="{col}" filter="url(#nn-glow)"/>'
+            )
+
+    card.draw_text(412, 360, "MULTI-LAYER GRAPH HEURISTICS · REAL-TIME TOKEN ROUTING", "Fragment Mono", 400, 10.2, MUTED, "middle", 0.6)
+
+    # Right panel: 360-degree AI Search Radar Scope
+    rx_box, ry_box, rw_box, rh_box = 814.0, 72.0, 434.0, 306.0
+    card.add(
+        f'<rect x="{rx_box:.1f}" y="{ry_box:.1f}" width="{rw_box}" height="{rh_box}" rx="14" fill="{SURFACE}" stroke="{BORDER}" stroke-width="1.3"/>'
+    )
+    rcx, rcy = 1031.0, 212.0
+    for rr in (34.0, 68.0, 102.0):
+        card.add(f'<circle cx="{rcx:.1f}" cy="{rcy:.1f}" r="{rr}" fill="none" stroke="{TANGERINE}" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="4 4"/>')
+    card.add(
+        f'<line x1="{rcx - 108:.1f}" y1="{rcy:.1f}" x2="{rcx + 108:.1f}" y2="{rcy:.1f}" stroke="{BORDER}" stroke-width="1"/>'
+        f'<line x1="{rcx:.1f}" y1="{rcy - 108:.1f}" x2="{rcx:.1f}" y2="{rcy + 108:.1f}" stroke="{BORDER}" stroke-width="1"/>'
+    )
+    sweep_wedge = f'<path d="M {rcx:.1f} {rcy:.1f} L {rcx + 102:.1f} {rcy:.1f} A 102 102 0 0 0 {rcx + 68:.1f} {rcy - 76:.1f} Z" fill="url(#radar-sweep-g)"/>'
+    if not static:
+        card.add(f'<g class="radar-spin">{sweep_wedge}</g>')
+    else:
+        card.add(sweep_wedge)
+
+    # Radar blips
+    blips = [(rcx + 48, rcy - 44, SAGE), (rcx - 62, rcy + 28, BUTTER), (rcx + 26, rcy + 66, TANGERINE), (rcx - 28, rcy - 70, GOLD)]
+    for b_i, (bx, by, bcol) in enumerate(blips):
+        bcls = f' class="radar-blip" style="animation-delay:{b_i * 0.8:.1f}s"' if not static else ""
+        card.add(f'<circle{bcls} cx="{bx:.1f}" cy="{by:.1f}" r="4.5" fill="{bcol}" filter="url(#nn-glow)"/>')
+
+    card.add(f'<circle cx="{rcx:.1f}" cy="{rcy:.1f}" r="5" fill="{TEXT}"/>')
+    card.draw_text(rcx, 96, "SEARCH RADAR · BFS / DFS / A*", "Fragment Mono", 400, 10.5, SAGE, "middle", 0.7)
+    card.draw_text(rcx, 354, "LATENCY < 12ms · PATH OPTIMAL", "Fragment Mono", 400, 10.5, MUTED, "middle", 0.6)
+
+    if not static:
+        card.add_css(
+            f"@keyframes nnPulse {{ 0%,100%{{opacity:0.55;transform:scale(0.88)}} 50%{{opacity:1;transform:scale(1.16)}} }}\n"
+            f"@keyframes radarSpin {{ from{{transform:rotate(0deg)}} to{{transform:rotate(360deg)}} }}\n"
+            f"@keyframes blipFlash {{ 0%,100%{{opacity:0.3;transform:scale(0.8)}} 45%{{opacity:1;transform:scale(1.35)}} }}\n"
+            f".nn-node {{ transform-box: fill-box; transform-origin: center; animation: nnPulse 2.4s ease-in-out infinite; }}\n"
+            f".radar-spin {{ transform-origin: {rcx:.1f}px {rcy:.1f}px; animation: radarSpin 4.5s linear infinite; }}\n"
+            f".radar-blip {{ transform-box: fill-box; transform-origin: center; animation: blipFlash 3.2s ease-in-out infinite; }}"
+        )
+    return card.render()
+
+
+# ---------------------------------------------------------------------------
+# Card 18: 3D Isometric GitHub Galaxy & Constellation (1280 x 450)
+# ---------------------------------------------------------------------------
+def build_solar_system_card(fonts: FontEngine, icons: dict[str, dict[str, str]], data: dict[str, Any], static: bool) -> str:
+    card = SvgCard(fonts, 1280, 450, f"{DISPLAY_NAME} — 3D Tech Galaxy", static=static)
+    card_header_bar(card, "DEVELOPER GALAXY", "3D tilted constellation & core ecosystems", TANGERINE)
+
+    cx, cy = 640.0, 246.0
+    card.add_def(
+        '<radialGradient id="galaxy-bg" cx="50%" cy="54%" r="55%">'
+        f'<stop offset="0%" stop-color="{TANGERINE}" stop-opacity="0.18"/>'
+        f'<stop offset="42%" stop-color="{BUTTER}" stop-opacity="0.10"/>'
+        f'<stop offset="100%" stop-color="{BG}" stop-opacity="0"/>'
+        "</radialGradient>"
+    )
+    card.add_def(
+        '<radialGradient id="sun-core" cx="38%" cy="32%" r="68%">'
+        '<stop offset="0%" stop-color="#FFFFFF"/>'
+        f'<stop offset="35%" stop-color="{TANGERINE}"/>'
+        f'<stop offset="78%" stop-color="{BUTTER}"/>'
+        '<stop offset="100%" stop-color="#312E81"/>'
+        "</radialGradient>"
+    )
+    card.add_def(
+        '<filter id="sun-glow" x="-60%" y="-60%" width="220%" height="220%">'
+        '<feGaussianBlur stdDeviation="8" result="b"/>'
+        '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>'
+        "</filter>"
+    )
+    card.add(f'<ellipse cx="{cx}" cy="{cy}" rx="540" ry="185" fill="url(#galaxy-bg)"/>')
+
+    # Deep space twinkling starfield
+    rng = random.Random(9001)
+    for idx in range(38):
+        sx = rng.uniform(32, 1248)
+        sy = rng.uniform(64, 424)
+        sr = rng.uniform(0.8, 2.0)
+        scol = [TEXT, TANGERINE, BUTTER, SAGE][idx % 4]
+        scls = f' class="gal-star" style="animation-delay:{(idx * 0.29) % 4.0:.2f}s"' if not static else ""
+        card.add(f'<circle{scls} cx="{sx:.1f}" cy="{sy:.1f}" r="{sr:.1f}" fill="{scol}" opacity="0.55"/>')
+
+    # 4 Concentric tilted orbital rings (rx, ry, dur, dir, planets[(slug, label, color, phase)])
+    orbits = [
+        (162.0, 52.0, 16.0, 1, [("react", "React", TANGERINE, 0.0), ("typescript", "TS", BUTTER, math.pi)]),
+        (264.0, 84.0, 22.0, -1, [("nodedotjs", "Node", SAGE, 0.7), ("python", "Python", GOLD, 0.7 + math.pi)]),
+        (368.0, 118.0, 28.0, 1, [("mongodb", "Mongo", SAGE, 1.4), ("cplusplus", "C++", BUTTER, 1.4 + math.pi)]),
+        (472.0, 150.0, 34.0, -1, [("docker", "Docker", TANGERINE, 2.1), ("git", "Git", BLUSH, 2.1 + math.pi)]),
+    ]
+
+    tilt_deg = -7.0
+    card.add_def(f'<clipPath id="gal-back"><rect x="-560" y="-220" width="1120" height="220"/></clipPath>')
+    card.add_def(f'<clipPath id="gal-front"><rect x="-560" y="0" width="1120" height="220"/></clipPath>')
+
+    back_tracks = []
+    front_tracks = []
+    back_planets = []
+    front_planets = []
+    steps = 36
+
+    for orx, ory, odur, odir, plist in orbits:
+        back_tracks.append(
+            f'<path d="M {-orx} 0 A {orx} {ory} 0 0 1 {orx} 0" fill="none" stroke="{BORDER}" stroke-width="1.3" stroke-dasharray="4 6"/>'
+        )
+        front_tracks.append(
+            f'<path d="M {-orx} 0 A {orx} {ory} 0 0 0 {orx} 0" fill="none" stroke="{TANGERINE}" stroke-opacity="0.28" stroke-width="1.4"/>'
+        )
+        for slug, lbl, pcol, theta0 in plist:
+            card.register_text(lbl, "Fragment Mono", 400)
+            p_body = (
+                f'<circle cx="0" cy="0" r="21" fill="{SURFACE}" stroke="{pcol}" stroke-width="1.8"/>'
+                f'<circle cx="0" cy="0" r="25" fill="none" stroke="{pcol}" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="3 3"/>'
+                f'<g transform="rotate({-tilt_deg:g})">'
+                + icon_path_el(icons, slug, -10.5, -10.5, 21.0, fill=pcol)
+                + card.text(0, 33, lbl, "Fragment Mono", 400, 10, TEXT, "middle")
+                + "</g>"
+            )
+            if static:
+                px = orx * math.cos(theta0)
+                py = ory * math.sin(theta0)
+                depth = (math.sin(theta0) + 1.0) * 0.5
+                sc = 0.68 + 0.42 * depth
+                op = 0.52 + 0.48 * depth
+                el = f'<g transform="translate({px:.1f},{py:.1f}) scale({sc:.3f})" opacity="{op:.2f}">{p_body}</g>'
+                if math.sin(theta0) < 0:
+                    back_planets.append(el)
+                else:
+                    front_planets.append(el)
+            else:
+                tx_v, sc_v, op_v, kt_v = [], [], [], []
+                for k in range(steps + 1):
+                    frac = k / float(steps)
+                    th = theta0 + odir * frac * 2.0 * math.pi
+                    px = orx * math.cos(th)
+                    py = ory * math.sin(th)
+                    depth = (math.sin(th) + 1.0) * 0.5
+                    sc = 0.68 + 0.42 * depth
+                    op = 0.52 + 0.48 * depth
+                    tx_v.append(f"{px:.1f},{py:.1f}")
+                    sc_v.append(f"{sc:.3f}")
+                    op_v.append(f"{op:.2f}")
+                    kt_v.append(f"{frac:.4f}")
+                kt_s = ";".join(kt_v)
+                el = (
+                    f'<g><animateTransform attributeName="transform" type="translate" values="{";".join(tx_v)}" keyTimes="{kt_s}" dur="{odur:.1f}s" repeatCount="indefinite"/>'
+                    f'<g><animateTransform attributeName="transform" type="scale" values="{";".join(sc_v)}" keyTimes="{kt_s}" dur="{odur:.1f}s" repeatCount="indefinite"/>'
+                    f'<animate attributeName="opacity" values="{";".join(op_v)}" keyTimes="{kt_s}" dur="{odur:.1f}s" repeatCount="indefinite"/>'
+                    f'{p_body}</g></g>'
+                )
+                back_planets.append(el)
+                front_planets.append(el)
+
+    sun_el = (
+        f'<g transform="rotate({-tilt_deg:g})">'
+        f'<circle class="sun-corona" cx="0" cy="0" r="54" fill="none" stroke="{TANGERINE}" stroke-opacity="0.35" stroke-width="1.8" stroke-dasharray="8 6"/>'
+        f'<circle cx="0" cy="0" r="40" fill="url(#sun-core)" filter="url(#sun-glow)"/>'
+        + card.text(0, 5, "CORE", "Bricolage Grotesque", 800, 15, "#070B14", "middle", 1.0)
+        + "</g>"
+    )
+
+    back_clip = "" if static else ' clip-path="url(#gal-back)"'
+    front_clip = "" if static else ' clip-path="url(#gal-front)"'
+    card.add(
+        f'<g transform="translate({cx:.1f},{cy:.1f}) rotate({tilt_deg:g})">'
+        f'{"".join(back_tracks)}'
+        f'<g{back_clip}>{"".join(back_planets)}</g>'
+        f'{sun_el}'
+        f'{"".join(front_tracks)}'
+        f'<g{front_clip}>{"".join(front_planets)}</g>'
+        f"</g>"
+    )
+
+    # Corner mission telemetry badges
+    card.draw_text(34, 422, f"ACTIVE REPOS: {data['repos']}  ·  PRIMARY: TYPESCRIPT / PYTHON / MERN", "Fragment Mono", 400, 11, MUTED)
+    card.draw_text(1246, 422, "ORBITAL STATUS: 24/7 SHIPPING", "Fragment Mono", 400, 11, SAGE, "end")
+
+    if not static:
+        card.add_css(
+            "@keyframes galStar { 0%,100%{opacity:0.2} 50%{opacity:0.9} }\n"
+            "@keyframes sunCorona { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }\n"
+            ".gal-star { animation: galStar 3.2s ease-in-out infinite; }\n"
+            ".sun-corona { animation: sunCorona 20s linear infinite; }"
+        )
+    return card.render()
+
+
+# ---------------------------------------------------------------------------
+# Card 19: Holographic Engineering Journey Timeline (1280 x 350)
+# ---------------------------------------------------------------------------
+def build_holo_timeline_card(fonts: FontEngine, static: bool) -> str:
+    card = SvgCard(fonts, 1280, 350, "Holographic Engineering Journey", static=static)
+    card_header_bar(card, "ENGINEERING JOURNEY", "evolution from fundamentals to full-stack & AI", SAGE)
+
+    milestones = [
+        ("2023 – 2024", "FOUNDATION CORE", "C · C++ · Java · DSA · KEC", "Started M.Sc Software Systems at Kongu Engineering College.", TANGERINE),
+        ("2025", "AI & SYSTEMS", "Python · Search · DBMS · OOP", "Built BFS/DFS/A* visualizers & relational data engines.", BUTTER),
+        ("2026", "FULL-STACK & GENAI", "React · TS · Node · MongoDB · Vercel", "Shipping production web apps & GenAI experiments.", SAGE),
+        ("NEXT", "SCALE & IMPACT", "AWS · Distributed · Open Source", "Architecting resilient cloud-native & intelligent platforms.", GOLD),
+    ]
+
+    rail_y = 114.0
+    rail_d = f"M 110 {rail_y:.1f} L 1170 {rail_y:.1f}"
+    card.add_def(
+        f'<linearGradient id="tl-rail-g" x1="0%" y1="0%" x2="100%" y2="0%">'
+        f'<stop offset="0%" stop-color="{TANGERINE}"/>'
+        f'<stop offset="35%" stop-color="{BUTTER}"/>'
+        f'<stop offset="70%" stop-color="{SAGE}"/>'
+        f'<stop offset="100%" stop-color="{GOLD}"/>'
+        f"</linearGradient>"
+    )
+    card.add(
+        f'<line x1="110" y1="{rail_y}" x2="1170" y2="{rail_y}" stroke="{BORDER}" stroke-width="4" stroke-linecap="round"/>'
+        f'<line x1="110" y1="{rail_y}" x2="1170" y2="{rail_y}" stroke="url(#tl-rail-g)" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>'
+    )
+    if not static:
+        for s_i, scol in enumerate((TANGERINE, BUTTER, SAGE)):
+            card.add(
+                f'<circle cx="0" cy="0" r="4.5" fill="#FFFFFF" stroke="{scol}" stroke-width="1.8">'
+                f'<animateMotion dur="4.2s" begin="{s_i * 1.4:.1f}s" repeatCount="indefinite" path="{rail_d}"/>'
+                f'</circle>'
+            )
+
+    cw, ch = 278.0, 168.0
+    gap = 26.0
+    x0 = 44.0
+    cy_card = 148.0
+
+    for idx, (year, title, tech, desc, col) in enumerate(milestones):
+        px = x0 + idx * (cw + gap)
+        mx = px + cw / 2.0
+        card.add(
+            f'<line x1="{mx:.1f}" y1="{rail_y + 10:.1f}" x2="{mx:.1f}" y2="{cy_card:.1f}" stroke="{col}" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="3 3"/>'
+            f'<circle cx="{mx:.1f}" cy="{rail_y:.1f}" r="9" fill="{SURFACE}" stroke="{col}" stroke-width="2.4"/>'
+            f'<circle cx="{mx:.1f}" cy="{rail_y:.1f}" r="3.5" fill="{col}"/>'
+            + (f'<circle class="tl-ping anim-only" cx="{mx:.1f}" cy="{rail_y:.1f}" r="9" fill="none" stroke="{col}" stroke-width="1.6" style="animation-delay:{idx * 0.5:.1f}s"/>' if not static else "")
+        )
+        card.add(
+            f'<rect x="{px:.1f}" y="{cy_card:.1f}" width="{cw}" height="{ch}" rx="14" fill="{SURFACE}" stroke="{col}" stroke-opacity="0.42" stroke-width="1.3"/>'
+            f'<rect x="{px:.1f}" y="{cy_card:.1f}" width="{cw}" height="4" rx="2" fill="{col}"/>'
+        )
+        card.draw_text(px + 18, cy_card + 30, year, "Fragment Mono", 400, 11.5, col, letter_spacing=0.8)
+        card.draw_text(px + 18, cy_card + 56, title, "Bricolage Grotesque", 800, 18, TEXT)
+        card.draw_text(px + 18, cy_card + 79, tech, "Fragment Mono", 400, 10.5, BUTTER)
+        lines = fonts.wrap_lines(desc, "Bricolage Grotesque", 500, 13, cw - 36, max_lines=3)
+        for l_i, line in enumerate(lines):
+            card.draw_text(px + 18, cy_card + 108 + l_i * 18, line, "Bricolage Grotesque", 500, 13, MUTED)
+
+    if not static:
+        card.add_css(
+            "@keyframes tlPing { 0%{transform:scale(1);opacity:0.8} 80%,100%{transform:scale(2.2);opacity:0} }\n"
+            ".tl-ping { transform-box: fill-box; transform-origin: center; animation: tlPing 2.6s ease-out infinite; }"
+        )
+    return card.render()
+
+
+# ---------------------------------------------------------------------------
+# Card 20: Cyber-Aurora Wave CTA Banner (1280 x 150)
+# ---------------------------------------------------------------------------
+def build_banner_cta_card(fonts: FontEngine, static: bool) -> str:
+    card = SvgCard(fonts, 1280, 150, f"Connect with {DISPLAY_NAME}", static=static)
+    card.add_def(
+        f'<linearGradient id="wave-g1" x1="0%" y1="0%" x2="100%" y2="0%">'
+        f'<stop offset="0%" stop-color="{TANGERINE}" stop-opacity="0.05"/>'
+        f'<stop offset="35%" stop-color="{TANGERINE}" stop-opacity="0.45"/>'
+        f'<stop offset="65%" stop-color="{BUTTER}" stop-opacity="0.45"/>'
+        f'<stop offset="100%" stop-color="{SAGE}" stop-opacity="0.05"/>'
+        f"</linearGradient>"
+    )
+    card.add_def(
+        f'<linearGradient id="wave-g2" x1="0%" y1="0%" x2="100%" y2="0%">'
+        f'<stop offset="0%" stop-color="{SAGE}" stop-opacity="0.05"/>'
+        f'<stop offset="50%" stop-color="{SAGE}" stop-opacity="0.35"/>'
+        f'<stop offset="100%" stop-color="{TANGERINE}" stop-opacity="0.05"/>'
+        f"</linearGradient>"
+    )
+    card.add_def('<clipPath id="wave-clip"><rect x="2" y="2" width="1276" height="146" rx="17"/></clipPath>')
+
+    w1 = "M -200 110 C 60 65, 280 140, 560 95 C 840 50, 1080 135, 1380 85 L 1380 160 L -200 160 Z"
+    w2 = "M -200 122 C 120 145, 340 70, 660 112 C 980 150, 1180 75, 1480 108 L 1480 160 L -200 160 Z"
+    card.add(
+        '<g clip-path="url(#wave-clip)">'
+        f'<path class="cta-w1" d="{w1}" fill="url(#wave-g1)"/>'
+        f'<path class="cta-w2" d="{w2}" fill="url(#wave-g2)"/>'
+        '</g>'
+    )
+    card.draw_text(640, 62, "LET'S ARCHITECT THE FUTURE TOGETHER", "Bricolage Grotesque", 800, 30, TEXT, "middle", 0.6)
+    card.draw_text(
+        640, 96,
+        "OPEN FOR INTERNSHIPS  ·  FULL-STACK SOFTWARE ENGINEERING  ·  AI & CLOUD COLLABORATIONS",
+        "Fragment Mono", 400, 12, TANGERINE, "middle", 1.0,
+    )
+    if not static:
+        card.add_css(
+            "@keyframes waveDrift1 { 0%,100%{transform:translateX(0px)} 50%{transform:translateX(-45px)} }\n"
+            "@keyframes waveDrift2 { 0%,100%{transform:translateX(0px)} 50%{transform:translateX(45px)} }\n"
+            ".cta-w1 { animation: waveDrift1 7s ease-in-out infinite; }\n"
+            ".cta-w2 { animation: waveDrift2 9s ease-in-out infinite; }"
+        )
+    return card.render()
+
+
+# ---------------------------------------------------------------------------
 # Entry Point
 # ---------------------------------------------------------------------------
 def main() -> None:
@@ -3106,6 +3555,10 @@ def main() -> None:
     outputs.append(("14-architecture.svg", build_architecture_card(fonts, icons, static)))
     outputs.append(("15-code-dna.svg", build_code_dna_card(fonts, data, static)))
     outputs.append(("16-divider.svg", build_divider_card(fonts, static)))
+    outputs.append(("17-neural-core.svg", build_neural_core_card(fonts, static)))
+    outputs.append(("18-solar-system.svg", build_solar_system_card(fonts, icons, data, static)))
+    outputs.append(("19-holo-timeline.svg", build_holo_timeline_card(fonts, static)))
+    outputs.append(("20-banner-cta.svg", build_banner_cta_card(fonts, static)))
 
     for fname, svg_text in outputs:
         out_path = CARDS_DIR / fname

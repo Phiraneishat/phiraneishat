@@ -1,15 +1,20 @@
 <p align="center">
-  <img src="profile/cards/01-header.svg" width="100%" alt="Phiraneish A.T — Full-Stack Developer" />
+  <img src="profile/cards/01-header.svg" width="100%" alt="Phiraneish A.T — Quantum Command Deck" />
 </p>
 
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=Phiraneishat&color=22D3EE&style=for-the-badge&label=PROFILE+VIEWS" alt="Profile Views" />
   <img src="https://img.shields.io/badge/M.Sc_Software_Systems-Kongu_Engineering_College-8B5CF6?style=for-the-badge" alt="M.Sc Software Systems" />
   <img src="https://img.shields.io/badge/Full--Stack_%26_AI-TypeScript_%7C_MERN_%7C_Python-0891B2?style=for-the-badge" alt="Full-Stack and AI" />
+  <img src="https://img.shields.io/badge/Portfolio-phiraneishat.vercel.app-34D399?style=for-the-badge" alt="Portfolio" />
 </p>
 
 <p align="center">
   <img src="profile/cards/16-divider.svg" width="100%" alt="" />
+</p>
+
+<p align="center">
+  <img src="profile/cards/18-solar-system.svg" width="100%" alt="Developer Galaxy — 3D Tech Constellation" />
 </p>
 
 <p align="center">
@@ -18,6 +23,14 @@
 
 <p align="center">
   <img src="profile/cards/02-about.svg" width="100%" alt="About Phiraneish A.T — Interactive Chat" />
+</p>
+
+<p align="center">
+  <img src="profile/cards/16-divider.svg" width="100%" alt="" />
+</p>
+
+<p align="center">
+  <img src="profile/cards/17-neural-core.svg" width="100%" alt="Neural & AI Search Core" />
 </p>
 
 <p align="center">
@@ -30,6 +43,10 @@
 
 <p align="center">
   <img src="profile/cards/16-divider.svg" width="100%" alt="" />
+</p>
+
+<p align="center">
+  <img src="profile/cards/19-holo-timeline.svg" width="100%" alt="Holographic Engineering Journey" />
 </p>
 
 <p align="center">
@@ -63,6 +80,10 @@
 
 <p align="center">
   <img src="profile/cards/16-divider.svg" width="100%" alt="" />
+</p>
+
+<p align="center">
+  <img src="profile/cards/20-banner-cta.svg" width="100%" alt="Let's Architect the Future Together" />
 </p>
 
 <p align="center">
