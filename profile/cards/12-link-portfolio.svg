@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 170 58" width="170" height="58" role="img" aria-label="Link — Portfolio">
+<title>Link — Portfolio</title>
+<style>
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-weight: 700;
+  font-style: normal;
+  src: url(data:font/woff;base64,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) format('woff');
+}
+@keyframes glowPulse { 0%,100%{opacity:0.62} 50%{opacity:1} }
+.btn-glow { animation: glowPulse 2.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .anim-only { display: none !important; }
+  .rm-show { opacity: 1 !important; transform: none !important; }
+}
+</style>
+<defs>
+<filter id="glow-portfolio" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="3.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x="0.75" y="0.75" width="168.5" height="56.5" rx="14" fill="#0F1012" stroke="#26292E" stroke-width="1.5"/>
+<a href="https://phiraneishat.vercel.app/" target="_blank"><g transform="translate(37.53,16.00) scale(0.83333)"><path d="m12 1.608 12 20.784H0Z" fill="#F3EEE6"/></g><text x="66.53" y="32.00" font-family="'Bricolage Grotesque', sans-serif" font-weight="700" font-size="15.5" fill="#F3EEE6">Portfolio</text><rect class="btn-glow" x="24" y="48" width="122" height="3" rx="1.5" fill="#8FD694" filter="url(#glow-portfolio)"/></a>
+</svg>
