@@ -6,7 +6,7 @@
   <img src="https://komarev.com/ghpvc/?username=Phiraneishat&color=22D3EE&style=for-the-badge&label=PROFILE+VIEWS" alt="Profile Views" />
   <img src="https://img.shields.io/badge/M.Sc_Software_Systems-Kongu_Engineering_College-8B5CF6?style=for-the-badge" alt="M.Sc Software Systems" />
   <img src="https://img.shields.io/badge/Full--Stack_%26_AI-TypeScript_%7C_MERN_%7C_Python-0891B2?style=for-the-badge" alt="Full-Stack and AI" />
-  <img src="https://img.shields.io/badge/Portfolio-phiraneishat.vercel.app-34D399?style=for-the-badge" alt="Portfolio" />
+  <a href="https://portfolio-flame-three-50q2ci1j1n.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-Visit_Live_Site-34D399?style=for-the-badge" alt="Portfolio" /></a>
 </p>
 
 <p align="center">
@@ -91,7 +91,7 @@
   <a href="https://www.linkedin.com/in/phiraneishat/"><img src="profile/cards/12-link-linkedin.svg" width="15%" alt="LinkedIn" /></a>
   <a href="https://leetcode.com/"><img src="profile/cards/12-link-leetcode.svg" width="15%" alt="LeetCode" /></a>
   <a href="mailto:phiraneish2006@gmail.com"><img src="profile/cards/12-link-email.svg" width="15%" alt="Email" /></a>
-  <a href="https://phiraneishat.vercel.app/"><img src="profile/cards/12-link-portfolio.svg" width="15%" alt="Portfolio" /></a>
+  <a href="https://portfolio-flame-three-50q2ci1j1n.vercel.app/"><img src="profile/cards/12-link-portfolio.svg" width="15%" alt="Portfolio" /></a>
 </p>
 
 <p align="center">

@@ -1106,20 +1106,8 @@ def build_header_card(fonts: FontEngine, icons: dict[str, dict[str, str]], data:
         + "</g>"
     )
 
-    # 6) Right Column: live ECG pulse wave, terminal prompt, 74px shimmer name, 5-role typewriter, info lines, 4 telemetry cards
+    # 6) Right Column: terminal prompt, 74px shimmer name, 5-role typewriter, info lines, 4 telemetry cards
     rx = 468.0
-    ecg_d = "M 980 56 L 1030 56 L 1044 42 L 1056 70 L 1070 34 L 1084 68 L 1096 56 L 1140 56 L 1152 46 L 1162 62 L 1172 56 L 1236 56"
-    card.add(
-        f'<path d="{ecg_d}" fill="none" stroke="{BORDER}" stroke-width="2" stroke-linejoin="round"/>'
-        f'<path d="{ecg_d}" fill="none" stroke="{TANGERINE}" stroke-opacity="0.55" stroke-width="1.5" stroke-linejoin="round"/>'
-    )
-    if not static:
-        card.add(
-            f'<circle cx="0" cy="0" r="5" fill="{TANGERINE}" opacity="0.35">'
-            f'<animateMotion dur="2.8s" repeatCount="indefinite" path="{ecg_d}"/></circle>'
-            f'<circle cx="0" cy="0" r="2.8" fill="#FFFFFF" stroke="{TANGERINE}" stroke-width="1.2">'
-            f'<animateMotion dur="2.8s" repeatCount="indefinite" path="{ecg_d}"/></circle>'
-        )
 
     card.draw_text(rx, 64, "phiraneish@nexus", "Fragment Mono", 400, 14.2, TANGERINE)
     w1 = fonts.measure("phiraneish@nexus", "Fragment Mono", 400, 14.2)
@@ -2790,7 +2778,7 @@ LINK_BUTTONS = [
     {"id": "email", "label": "Email", "slug": "gmail", "accent": BLUSH, "url": "mailto:phiraneish2006@gmail.com"},
     {"id": "codechef", "label": "CodeChef", "slug": "codechef", "accent": BUTTER, "url": "https://www.codechef.com/"},
     {"id": "gfg", "label": "GFG", "slug": "geeksforgeeks", "accent": SAGE, "url": "https://www.geeksforgeeks.org/"},
-    {"id": "portfolio", "label": "Portfolio", "slug": "vercel", "accent": SAGE, "url": "https://phiraneishat.vercel.app/"},
+    {"id": "portfolio", "label": "Portfolio", "slug": "vercel", "accent": SAGE, "url": "https://portfolio-flame-three-50q2ci1j1n.vercel.app/"},
 ]
 
 
